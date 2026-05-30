@@ -1,0 +1,226 @@
+/* 导线测量计算助手 — 现代简约风（支持浅色 / 深色） */
+
+:root {
+  --primary: #4F8EF7;
+  --primary-hover: #3d7ae6;
+  --bg: #F7F9FC;
+  --card: #FFFFFF;
+  --accent: #DFF2FC;
+  --text: #1a1d26;
+  --text-muted: #6b7280;
+  --border: #e8ecf2;
+  --shadow: 0 4px 24px rgba(79, 142, 247, 0.08);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-input: 10px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --accent: #1e3a5f;
+  --text: #e8eaed;
+  --text-muted: #9aa0a6;
+  --border: #2d3748;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 隐藏 Streamlit 默认页眉/footer（保留功能） */
+header[data-testid="stHeader"] {
+  background: transparent !important;
+}
+footer {
+  visibility: hidden;
+}
+#MainMenu { visibility: hidden; }
+
+/* 主背景 */
+.stApp {
+  background-color: var(--bg) !important;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+.block-container {
+  padding-top: 1.5rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 1100px !important;
+}
+
+/* 页头 */
+.app-header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.app-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+.app-header .subtitle {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 主题切换 */
+.theme-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+/* 卡片 */
+.result-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.result-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 1rem;
+}
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+.metric-item label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.metric-item .value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 状态徽章 */
+.badge-ok {
+  display: inline-block;
+  background: #e6f7ed;
+  color: #0d7a3e;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.badge-fail {
+  display: inline-block;
+  background: #fde8e8;
+  color: #c53030;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+[data-theme="dark"] .badge-ok {
+  background: #1a3d2a;
+  color: #6ee7a0;
+}
+[data-theme="dark"] .badge-fail {
+  background: #3d1a1a;
+  color: #fca5a5;
+}
+
+/* Tab 样式 */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 8px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+.stTabs [data-baseweb="tab"] {
+  background: var(--card) !important;
+  border-radius: var(--radius-btn) var(--radius-btn) 0 0 !important;
+  border: 1px solid var(--border) !important;
+  border-bottom: none !important;
+  padding: 0.6rem 1.2rem !important;
+  font-weight: 500;
+  color: var(--text-muted) !important;
+}
+.stTabs [aria-selected="true"] {
+  background: var(--primary) !important;
+  color: white !important;
+  border-color: var(--primary) !important;
+}
+
+/* 输入框 */
+.stTextInput > div > div > input,
+.stTextArea textarea,
+.stNumberInput input {
+  border-radius: var(--radius-input) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+}
+.stTextInput > div > div > input:focus,
+.stTextArea textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(79, 142, 247, 0.2) !important;
+}
+
+/* 主按钮 */
+.stButton > button[kind="primary"],
+.stDownloadButton > button {
+  background: var(--primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: var(--radius-btn) !important;
+  padding: 0.55rem 1.25rem !important;
+  font-weight: 500 !important;
+  transition: background 0.2s;
+}
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button:hover {
+  background: var(--primary-hover) !important;
+}
+.stButton > button {
+  border-radius: var(--radius-btn) !important;
+}
+
+/* 数据表 */
+.stDataFrame {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* 手机适配 */
+@media (max-width: 640px) {
+  .block-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .app-header {
+    padding: 1.25rem 0.5rem 1rem;
+  }
+  .metric-row {
+    grid-template-columns: 1fr;
+  }
+  .stTabs [data-baseweb="tab"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* 分隔标题 */
+.section-hint {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
